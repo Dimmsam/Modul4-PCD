@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Hasil Pengolahan Citra{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h4>Hasil Pengolahan Citra Wajah</h4>
+  <p class="text-muted small">
+    Salt prob: <strong>{{ salt_prob }}</strong> &nbsp;|&nbsp;
+    Pepper prob: <strong>{{ pepper_prob }}</strong>
+  </p>
+
+  <div class="row g-4 mt-1">
+    <div class="col-md-3 text-center">
+      <h6>1. Original</h6>
+      <img src="{{ original_path }}" alt="Original"
+           class="img-fluid rounded shadow-sm" />
+    </div>
+    <div class="col-md-3 text-center">
+      <h6>2. Salt &amp; Pepper Noise</h6>
+      <img src="{{ noisy_path }}" alt="Noisy"
+           class="img-fluid rounded shadow-sm" />
+      <div class="small text-muted mt-1">MSE: {{ mse_noisy }}</div>
+    </div>
+    <div class="col-md-3 text-center">
+      <h6>3. Denoised (Median)</h6>
+      <img src="{{ denoised_path }}" alt="Denoised"
+           class="img-fluid rounded shadow-sm" />
+      <div class="small text-muted mt-1">MSE vs original: {{ mse_denoised }}</div>
+    </div>
+    <div class="col-md-3 text-center">
+      <h6>4. Sharpened</h6>
+      <img src="{{ sharpened_path }}" alt="Sharpened"
+           class="img-fluid rounded shadow-sm" />
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/" class="btn btn-secondary">Kembali ke Home</a>
+  </div>
+</div>
+{% endblock %}

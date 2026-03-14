@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Hasil Deteksi Wajah{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h4>Hasil Deteksi Wajah — {{ person_name }}</h4>
+
+  <div class="alert {% if saved_faces %}alert-success{% else %}alert-warning{% endif %} mt-3">
+    {{ message }}
+  </div>
+
+  <div class="row g-4 mt-2">
+    <div class="col-md-6">
+      <h6 class="text-center">Gambar Asli</h6>
+      <div class="text-center">
+        <img src="{{ original_path }}" alt="Original"
+             class="img-fluid rounded shadow-sm" style="max-height:350px;" />
+      </div>
+    </div>
+    {% if annotated_path %}
+    <div class="col-md-6">
+      <h6 class="text-center">Hasil Deteksi Wajah</h6>
+      <div class="text-center">
+        <img src="{{ annotated_path }}" alt="Annotated"
+             class="img-fluid rounded shadow-sm" style="max-height:350px;" />
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if saved_faces %}
+  <h6 class="mt-4">Wajah yang Disimpan ke Dataset:</h6>
+  <div class="row g-3">
+    {% for face_url in saved_faces %}
+    <div class="col-auto text-center">
+      <img src="{{ face_url }}" alt="Face"
+           class="rounded shadow-sm" style="width:100px;height:100px;object-fit:cover;" />
+      <div class="small text-muted mt-1">Wajah {{ loop.index }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="text-center mt-4">
+    <a href="/" class="btn btn-secondary">Kembali ke Home</a>
+  </div>
+</div>
+{% endblock %}
